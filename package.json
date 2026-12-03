@@ -1,0 +1,16 @@
+{
+  "name": "classy-toolbar",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Desktop toolbar that runs a Classy class from PowerPoint.",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "node --test ui/view.test.js",
+    "check": "npm test && cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.1"
+  }
+}

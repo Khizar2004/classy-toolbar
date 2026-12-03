@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classy</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <div id="strip">
+      <button id="mark" type="button" class="mark" aria-label="Collapse the toolbar">C</button>
+      <div class="readout" data-tauri-drag-region>
+        <div class="line">
+          <span id="dot" class="dot" hidden></span>
+          <span id="join" class="code"></span>
+          <p id="prompt" class="prompt"></p>
+        </div>
+        <div class="line sub">
+          <p id="next" class="next"></p>
+          <p id="meta" class="meta-line"></p>
+          <svg id="meter" width="56" height="8" viewBox="0 0 100 8" aria-hidden="true" hidden>
+            <rect class="track" width="100" height="8"></rect>
+            <rect id="meter-fill" class="fill" width="0" height="8"></rect>
+          </svg>
+        </div>
+      </div>
+      <div id="clear-host" class="reactions-host">
+        <div id="reactions" class="reactions" aria-label="Reactions"></div>
+      </div>
+      <button id="action" type="button" class="go" hidden>Start</button>
+      <button id="more" type="button" class="ghost" aria-label="More" aria-expanded="false" hidden>
+        More
+      </button>
+    </div>
+
+    <div id="panel">
+      <form id="pair-form" class="stack">
+        <label for="code">Toolbar code</label>
+        <input id="code" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" required />
+        <label for="server">Classy address</label>
+        <input id="server" type="url" required />
+        <button type="submit" class="go">Connect</button>
+      </form>
+
+      <div id="problem" class="stack" hidden>
+        <p id="problem-text"></p>
+        <button id="problem-action" type="button" class="go">Try again</button>
+      </div>
+
+      <section id="results" class="stack" hidden aria-label="Results">
+        <p id="result-prompt" class="prompt"></p>
+        <p id="result-headline" class="headline"></p>
+        <ul id="result-bars"></ul>
+        <div id="result-confidence" class="confidence-list"></div>
+        <button id="show-screen" type="button" class="ghost">Show on screen</button>
+      </section>
+
+      <section id="menu" class="stack" hidden>
+        <p id="session-title"></p>
+        <div id="question-groups"></div>
+        <p id="timer-note" class="muted"></p>
+        <p id="timer-left" class="meta-line"></p>
+        <div class="row">
+          <button type="button" data-timer="30">30 seconds</button>
+          <button type="button" data-timer="60">1 minute</button>
+          <button type="button" data-timer="120">2 minutes</button>
+          <button type="button" data-timer="300">5 minutes</button>
+          <button type="button" data-timer="0">Timer off</button>
+        </div>
+        <button id="confidence" type="button" class="ghost">Ask for confidence</button>
+        <button id="reactions-toggle" type="button" class="ghost">Reactions are on</button>
+        <button id="answered" type="button" class="ghost">Answered</button>
+        <section id="roster" hidden aria-label="Who has answered"></section>
+        <button id="anonymous" type="button" class="ghost">Don't count the next question</button>
+        <button id="present-other" type="button" class="ghost">Present another way</button>
+        <button id="end" type="button" class="ghost">End class</button>
+        <button id="disconnect" type="button" class="ghost">Disconnect</button>
+      </section>
+
+      <p id="message" role="status" hidden></p>
+    </div>
+  </body>
+</html>
